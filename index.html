@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESENTUPIDORA MSA | 30 Anos de Tradição e Confiança</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0A0A0A; 
+            --bg-card: #161616; 
+            --accent-blue: #007BFF; 
+            --accent-blue-hover: #0056b3; 
+            --text-light: #FFFFFF; 
+            --text-gray: #B0B0B0; 
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            text-transform: uppercase;
+        }
+
+        header {
+            background-color: #000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--accent-blue);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            height: 40px;
+            width: auto;
+            display: block;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-light);
+            text-transform: uppercase;
+        }
+
+        .logo-text span {
+            color: var(--accent-blue);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-blue);
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            padding: 0 5%;
+            background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.95)), url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80') center/cover;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem; 
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background-color: var(--accent-blue);
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 4px;
+            transition: background 0.3s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue-hover);
+        }
+
+        /* Services Grid */
+        .services {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--accent-blue);
+            margin: 10px auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s, border-bottom 0.3s;
+            border-bottom: 4px solid transparent;
+            border: 1px solid #222;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-bottom: 4px solid var(--accent-blue);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* MODAL ESTRUTURA */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            padding: 3rem;
+            border: 1px solid var(--accent-blue);
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            position: relative;
+            text-align: center;
+            animation: modalFade 0.4s ease;
+        }
+
+        @keyframes modalFade {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: var(--text-gray);
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        .modal-icon { font-size: 4rem; color: var(--accent-blue); margin-bottom: 1.5rem; }
+        .modal h2 { margin-bottom: 1rem; color: var(--accent-blue); }
+        .modal p { color: var(--text-gray); font-size: 1.1rem; margin-bottom: 2rem; }
+
+        /* About / Empresa */
+        .about {
+            background-color: #000;
+            padding: 5rem 5%;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            flex-wrap: wrap;
+            border-top: 1px solid #111;
+        }
+
+        .about-text { flex: 2; min-width: 300px; }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .about-text h2 span { color: var(--accent-blue); }
+        .about-text p { color: var(--text-gray); margin-bottom: 1.2rem; font-size: 1.05rem; }
+        .about-text p strong { color: var(--text-light); }
+
+        .about-stats { flex: 1; min-width: 300px; display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+        .stat { text-align: center; padding: 2rem; background-color: var(--bg-card); border-radius: 8px; border: 1px solid #333; width: 100%; max-width: 250px; }
+        .stat h4 { font-size: 3rem; color: var(--accent-blue); }
+
+        /* Footer */
+        footer { background-color: #050505; padding: 4rem 5% 2rem; border-top: 1px solid #111; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; }
+        .footer-col h3 { color: var(--text-light); margin-bottom: 1.5rem; }
+        .footer-col a, .footer-col p { color: #999; text-decoration: none; margin-bottom: 0.8rem; display: block; text-transform: none; }
+        .footer-col i { width: 25px; color: var(--accent-blue); }
+
+        /* CSS DO NOVO MAPA MINIMALISTA NO RODAPÉ */
+        .footer-map {
+            width: 100%;
+            height: 150px; /* Altura menor para ser minimalista */
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 1rem;
+        }
+
+        .footer-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            /* Filtro opcional para integrar melhor com o tema escuro */
+            filter: grayscale(1) invert(0.92) contrast(1.1);
+        }
+
+        .footer-bottom { text-align: center; padding-top: 2rem; border-top: 1px solid #222; margin-top: 2rem; color: #666; font-size: 0.9rem; }
+
+        .whatsapp-float {
+            position: fixed; width: 60px; height: 60px; bottom: 40px; right: 40px;
+            background-color: #25d366; color: #FFF; border-radius: 50px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px; z-index: 100; text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .hero h1 { font-size: 2.8rem; }
+            .about { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo-container">
+            <img src="https://upae.com.br/s/pacoca-feliz" alt="Logo DESENTUPIDORA MSA" class="logo-img">
+            <div class="logo-text">DESENTUPIDORA <span>MSA</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#sobre">A Empresa</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+        <a href="https://wa.me/5511986528134" class="btn" style="padding: 0.5rem 1rem;">Orçamento</a>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>TRADIÇÃO EM SOLUÇÕES RÁPIDAS</h1>
+            <p>Especialistas em desentupimento e reformas estruturais com 30 anos de mercado.</p>
+            <a href="#contato" class="btn">Chamar no WhatsApp</a>
+        </div>
+    </section>
+
+    <section id="servicos" class="services">
+        <h2 class="section-title">Nossos Serviços</h2>
+        <p style="text-align: center; color: var(--text-gray); margin-top: -2rem; margin-bottom: 3rem;">Clique no serviço para ver detalhes</p>
+        <div class="grid">
+            <div class="card" onclick="openModal('detetizadora')">
+                <i class="fas fa-spider"></i>
+                <h3>Detetizadora</h3>
+                <p>Clique para detalhes</p>
+            </div>
+            <div class="card" onclick="openModal('caca')">
+                <i class="fas fa-search-location"></i>
+                <h3>Caça Vazamento</h3>
+                <p>Clique para detalhes</p>
+            </div>
+            <div class="card" onclick="openModal('hidro')">
+                <i class="fas fa-water"></i>
+                <h3>Hidrojateamento</h3>
+                <p>Clique para detalhes</p>
+            </div>
+            <div class="card" onclick="openModal('calha')">
+                <i class="fas fa-leaf"></i>
+                <h3>Limpeza de Calha</h3>
+                <p>Clique para detalhes</p>
+            </div>
+            <div class="card" onclick="openModal('alvenaria')">
+                <i class="fas fa-hammer"></i>
+                <h3>Alvenaria</h3>
+                <p>Clique para detalhes</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">×</span>
+            <div id="modalIcon" class="modal-icon"></div>
+            <h2 id="modalTitle"></h2>
+            <p id="modalDescription"></p>
+            <a href="https://wa.me/5511986528134" class="btn">Pedir Orçamento Agora</a>
+        </div>
+    </div>
+
+    <section id="sobre" class="about">
+        <div class="about-text">
+            <h2>SOBRE NÓS: TRADIÇÃO E <span>EXPERIÊNCIA</span></h2>
+            <p>A <strong>DESENTUPIDORA MSA</strong> é referência no mercado de São Paulo, somando <strong>mais de 30 anos de atuação ininterrupta</strong> no setor de desentupimento, manutenção hidráulica e reformas estruturais. Nossa longa trajetória é pautada na confiança, na transparência e no compromisso inabalável com a satisfação de nossos clientes.</p>
+            <p>Nascemos com o propósito de oferecer soluções rápidas e eficazes para problemas complexos de infraestrutura, seja em residências, condomínios, comércios ou indústrias. Ao longo destas três décadas, investimos continuamente na qualificação técnica de nossa equipe e na aquisição de equipamentos de ponta, o que nos permite diagnosticar e resolver demandas com agilidade, precisão e, acima de tudo, segurança.</p>
+            <p>Quando você escolhe a DESENTUPIDORA MSA, você não está apenas contratando um serviço; você está optando pela tranquilidade de ter ao seu lado profissionais experientes que valorizam o seu patrimônio e garantem resultados duradouros, sempre com o melhor custo-benefício do mercado.</p>
+        </div>
+        <div class="about-stats">
+            <div class="stat">
+                <h4>30+</h4>
+                <p>Anos no Mercado</p>
+            </div>
+            <div class="stat">
+                <h4>24H</h4>
+                <p>Pronto Atendimento</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contato">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>DESENTUPIDORA MSA</h3>
+                <p>Transparência e excelência em São Paulo.</p>
+                <div class="footer-map">
+                    <iframe src="https://www.google.com/maps?q=Rua+Bacio+de+Filicaia,+361,+São+Paulo&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h3>Contato</h3>
+                <a href="https://wa.me/5511986528134" target="_blank"><i class="fab fa-whatsapp"></i> (11) 98652-8134</a>
+                <a href="mailto:desentupidoramsa@gmail.com"><i class="fas fa-envelope"></i> desentupidoramsa@gmail.com</a>
+                <p><i class="fas fa-map-marker-alt"></i> Rua Bacio de Filicaia, 361 - SP</p>
+                <a href="https://www.instagram.com/msa_desentupidora/" target="_blank"><i class="fab fa-instagram"></i> msa_desentupidora</a>
+            </div>
+            <div class="footer-col">
+                <h3>Menu</h3>
+                <a href="#servicos">Caça Vazamento</a>
+                <a href="#servicos">Hidrojateamento</a>
+                <a href="#servicos">Detetização</a>
+                <a href="#servicos">Alvenaria</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 DESENTUPIDORA MSA. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5511986528134" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const servicesData = {
+            'detetizadora': {
+                title: 'Detetizadora Profissional',
+                icon: '<i class="fas fa-spider"></i>',
+                desc: 'Controle total de pragas (baratas, formigas, cupins e roedores) com produtos certificados e métodos seguros para sua família ou empresa.'
+            },
+            'caca': {
+                title: 'Caça Vazamento Geofone',
+                icon: '<i class="fas fa-search-location"></i>',
+                desc: 'Localizamos vazamentos ocultos com tecnologia de ultrassom, evitando quebras desnecessárias e economizando no reparo.'
+            },
+            'hidro': {
+                title: 'Hidrojateamento',
+                icon: '<i class="fas fa-water"></i>',
+                desc: 'Limpeza pesada de tubulações com jatos de alta pressão, removendo obstruções de gordura e detritos de forma definitiva.'
+            },
+            'calha': {
+                title: 'Limpeza de Calha',
+                icon: '<i class="fas fa-leaf"></i>',
+                desc: 'Remoção de sujeira e desobstrução de calhas e rufos para prevenir infiltrações e danos estruturais no telhado.'
+            },
+            'alvenaria': {
+                title: 'Alvenaria e Reformas',
+                icon: '<i class="fas fa-hammer"></i>',
+                desc: 'Reparos estruturais, acabamentos e pequenas reformas com mão de obra qualificada após manutenções hidráulicas.'
+            }
+        };
+
+        function openModal(serviceKey) {
+            const service = servicesData[serviceKey];
+            document.getElementById('modalTitle').innerText = service.title;
+            document.getElementById('modalIcon').innerHTML = service.icon;
+            document.getElementById('modalDescription').innerText = service.desc;
+            document.getElementById('serviceModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == document.getElementById('serviceModal')) closeModal();
+        }
+    </script>
+</body>
+</html>
